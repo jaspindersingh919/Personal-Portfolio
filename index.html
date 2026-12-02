@@ -1,306 +1,393 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Jaspinder - Personal Portfolio</title>
-    <link rel="icon" type="image/x-icon" href="devphotot.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <style>
-        body{
-            background-color: #ede8f5;
-            font-family: cursive
-        }
-        *{
-            margin: 0;
-            padding: 0;
-        }
-        .pink{
-            display: flex;
-        }
-        .container{
-            position:relative;
-        }
-        .pinkbox{
-            position: absolute;
-            background-color: #3d52a0;
-            width: 100%;
-            height: 80px;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .whitebox{
-            position: absolute;
-            background-color: #7091e6;
-            color: white;
-            width: 85%;
-            height: 50px;
-            margin-left: 7%;
-            z-index: 3;
-            top:60px;
-            padding-left: 10px;
-            padding-top: 10px;
-            border-radius: 10px;
-            box-shadow: 0px 5px 10px 0px #9cb5eb;
-        }
-        .drname{
-            font-family: cursive;
-        }
-        .drname:hover{
-            cursor: pointer;
-        }
-        .white{
-            display: flex;
-        }
-        .white ul{
-            flex: 1;
-            text-align: right;
-            margin-top: 5px;
-        }
-        .white ul li{
-            list-style: none;
-            display: inline-block;
-        }
-        .white ul li a{
-            color: white;
-            text-decoration: none;
-            font-size: 20px;
-            padding: 12px;
-        }
-        .white ul li a:hover{
-            color: #ede8f5;
-        }
-        .home{
-            width: 100%;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            gap: 7em;
-            background-color: #adbbda67;
-            margin-bottom: 100px;
-        }
-        .myimg{
-            border-radius: 50%;
-            width: 500px;
-        }
-        .home-content{
-            max-width: 600px;
-            padding-left: 10%;
-        }
-        .home-content p{
-            font-size: 18px;
-            margin: 25px 0px 30px;
-        }
-        .home-content h3{
-            font-size: 42px;
-        }
-        .home-content h1{
-            font-size: 62px;
-            line-height: 1.2;
-        }
-        .home-content h1 span{
-            color: #3d52a0;
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jaspinder Singh · Software Developer</title>
+<meta name="description" content="Portfolio of Jaspinder Singh: full-stack web apps, data engineering, machine learning and automation projects." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-2: #131313;
+    --line: #262626;
+    --text: #f2f0ea;
+    --muted: #8a877f;
+    --accent: #ff4d1a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: #000; }
 
-        .projects{
-            
-        }
-        .projects-content{
-            text-align: center;
-        }
-        .projects-content h4{
-            color: #3d52a0;
-        }
-        .row1{
-            display: inline-flex;
-        }
-        .column1{
-            background-color: white;
-            margin-top: 50px;
-            margin-left: 20px;
-            max-width: 30%;
-            height: min-content;
-            box-shadow: 0px 5px 10px 0px #adbbda;
-            margin-bottom: 100px;
-            padding-bottom: 50px;
-            margin-right: 2%;
-           
-        }
-        .column1 a{
-            color: #7091e6;
-            text-decoration: none;
-            font-size: 25px;
-            margin: 20px;
-        }
-        .column1 a:hover{
-            text-decoration: underline;
-            cursor: pointer;
-        }
-        .column1 p{
-            margin-top: 20px;
-        }
+  /* grain + cursor spotlight */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #spot { position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(600px circle at var(--x, 50%) var(--y, 30%), rgba(255,77,26,.10), transparent 60%); }
+  main, nav, footer { position: relative; z-index: 1; }
 
-        .column2{
-            background-color: white;
-            margin-top: 50px;
-            margin-left: 20px;
-            max-width: 30%;
-            height: min-content;
-            box-shadow: 0px 5px 10px 0px #adbbda;
-            margin-bottom: 100px;
-            padding-bottom: 60px;
-            margin-right: 2%;
-        }
-        .column2 a{
-            color: #7091e6;
-            text-decoration: none;
-            font-size: 25px;
-            margin: 20px;
-        }
-        .column2 a:hover{
-            text-decoration: underline;
-            cursor: pointer;
-        }
-        .column2 p{
-            margin-top: 20px;
-        }
+  .mono { font-family: "JetBrains Mono", monospace; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 5vw; }
 
-        .column3{
-            background-color: white;
-            margin-top: 50px;
-            margin-left: 20px;
-            max-width: 30%;
-            height: min-content;
-            box-shadow: 0px 5px 10px 0px #adbbda;
-            margin-bottom: 100px;
-            padding-bottom: 93px;
-        }
-        .column3 a{
-            color: #7091e6;
-            text-decoration: none;
-            font-size: 25px;
-            margin: 20px;
-        }
-        .column3 a:hover{
-            text-decoration: underline;
-            cursor: pointer;
-        }
-        .column3 p{
-            margin-top: 20px;
-        }
-        .more-projects-content{
-            text-align: center;
-            margin-bottom: 100px;
-        }
-        .more-projects-content h2{
-            margin-bottom: 30px;
-        }
-        .gitbtn{
-            text-decoration: none;
-            border: 2px solid none;
-            padding: 10px 40px;
-            background-color: #3d52a0;
-            color: white;
-            font-size: 25px;
-        }
-        .contact-content{
-            background-color: #3d52a0;
-            height: 300px;
-        }
-        .contact-content h1{
-            color: white;
-            padding-top: 20px;
-            text-align: center;
-        }
-        .contact-content h1 a{
-            color: #efb11d;
-        }
-        .phnno:hover{
-            cursor: pointer;
-        }
-        .whitebox ul li button{
+  /* nav */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; mix-blend-mode: difference; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 76px; }
+  nav .logo { font-family: "Anton", sans-serif; font-size: 1.6rem; text-decoration: none; letter-spacing: .02em; }
+  nav ul { display: flex; gap: 34px; list-style: none; }
+  nav ul a { text-decoration: none; position: relative; }
+  nav ul a::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 0; background: currentColor; transition: width .25s; }
+  nav ul a:hover::after { width: 100%; }
+  .navlinks { display: flex; gap: 10px; }
+  .navlinks a { white-space: nowrap; text-decoration: none; border: 1px solid currentColor; padding: 7px 12px; border-radius: 30px; transition: background .2s, color .2s; }
+  .navlinks a:hover { background: #fff; color: #000; }
 
-        }
-    </style>
-    <script>
-        // JavaScript to handle the button click and scroll
-        document.getElementsByClassName('projects-btn').addEventListener('click', function() {
-            // Scroll smoothly to the target section
-            document.getElementsByClassName('projects').scrollIntoView({
-                behavior: 'smooth'  // This makes the scrolling smooth
-            });
-        });
-    </script>
+  /* hero */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 7vh; padding-top: 110px; }
+  .status { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); padding: 8px 16px; border-radius: 40px; width: fit-content; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+  .hero h1 { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; line-height: .86; font-size: clamp(4.2rem, 15.5vw, 15rem); letter-spacing: -.01em; margin: 28px 0 0; }
+  .hero h1 .line { display: block; overflow: hidden; }
+  .hero h1 .line span { display: block; transform: translateY(105%); animation: rise 1s cubic-bezier(.2,.8,.2,1) forwards; }
+  .hero h1 .line:nth-child(2) span { animation-delay: .12s; }
+  .hero h1 .outline { color: transparent; -webkit-text-stroke: 2px var(--text); }
+  @keyframes rise { to { transform: none; } }
+  .hero-foot { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; margin-top: 44px; border-top: 1px solid var(--line); padding-top: 30px; }
+  .hero-foot p { font-size: clamp(1.15rem, 1.8vw, 1.45rem); max-width: 620px; font-weight: 500; }
+  .hero-foot p b { color: var(--accent); font-weight: 700; }
+  .hero-foot .role { color: var(--muted); }
+  .hero-foot .role #typed { color: var(--text); }
+  .caret { display: inline-block; width: 9px; height: 1em; background: var(--accent); vertical-align: -2px; margin-left: 4px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border: 1px solid var(--text); text-decoration: none; font-weight: 700; font-size: .92rem; transition: background .2s, color .2s, transform .2s; }
+  .btn:hover { background: var(--text); color: var(--bg); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #000; }
+  .btn.primary:hover { background: var(--text); border-color: var(--text); }
+  .btn .arr { transition: transform .2s; }
+  .btn:hover .arr { transform: translate(3px, -3px); }
+
+  /* marquee */
+  .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; background: var(--accent); color: #000; transform: rotate(-1.5deg); margin: 40px -2vw; }
+  .marquee .track { display: flex; width: max-content; animation: scroll 32s linear infinite; }
+  .marquee span { font-family: "Anton", sans-serif; font-size: 2.2rem; text-transform: uppercase; padding: 14px 0; white-space: nowrap; }
+  .marquee span::after { content: "✶"; margin: 0 28px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* sections */
+  section { padding: 130px 0; }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 64px; flex-wrap: wrap; }
+  .head h2 { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(3rem, 8vw, 7rem); line-height: .9; }
+  .head h2 em { font-style: normal; color: var(--accent); }
+  .head .mono { color: var(--muted); }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.shown { opacity: 1; transform: none; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 70px; }
+  .about .big { font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+  .about .big span { color: var(--muted); }
+  .about .body p + p { margin-top: 16px; }
+  .about .body { color: #cfccc4; }
+  .facts { margin-top: 40px; border-top: 1px solid var(--line); }
+  .facts div { display: grid; grid-template-columns: 160px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-family: "JetBrains Mono", monospace; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding-top: 4px; }
+  .facts dd { color: var(--text); font-weight: 500; }
+  .facts dd span { color: var(--muted); font-weight: 400; }
+  @media (max-width: 560px) { .facts div { grid-template-columns: 1fr; gap: 4px; } }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 46px; border-top: 1px solid var(--line); }
+  .stats div { padding: 24px 0 0; }
+  .stats b { font-family: "Anton", sans-serif; font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.2rem); display: block; line-height: 1; }
+  .stats b em { font-style: normal; color: var(--accent); }
+  .stats span { color: var(--muted); }
+
+  /* featured */
+  .feature { display: grid; grid-template-columns: 90px 1fr; gap: 30px; padding: 56px 0; border-top: 1px solid var(--line); }
+  .feature:last-child { border-bottom: 1px solid var(--line); }
+  .feature .idx { font-family: "Anton", sans-serif; font-size: 3.4rem; line-height: 1; color: var(--accent); }
+  .feature .top { display: flex; justify-content: space-between; align-items: start; gap: 30px; flex-wrap: wrap; }
+  .feature h3 { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.6rem, 6vw, 5.2rem); line-height: .95; }
+  .feature .tag { color: var(--muted); margin-top: 10px; }
+  .feature .cols { display: grid; grid-template-columns: 1.5fr 1fr; gap: 44px; margin-top: 36px; }
+  .shot { overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+  .shot img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .5s; filter: grayscale(.6); }
+  .feature:hover .shot img { transform: scale(1.04); filter: none; }
+  .feature p { color: #cfccc4; font-size: 1.05rem; }
+  .feature ul { list-style: none; margin-top: 20px; }
+  .feature li { padding: 12px 0 12px 28px; border-top: 1px solid var(--line); position: relative; color: #cfccc4; font-size: .95rem; }
+  .feature li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chips span { font-family: "JetBrains Mono", monospace; font-size: .72rem; padding: 5px 11px; border: 1px solid var(--line); border-radius: 30px; color: #cfccc4; }
+
+  /* project index */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters button { font-family: "JetBrains Mono", monospace; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; background: none; color: var(--muted); border: 1px solid var(--line); padding: 9px 16px; border-radius: 30px; cursor: pointer; transition: all .2s; }
+  .filters button:hover { color: var(--text); border-color: var(--text); }
+  .filters button.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .rows { border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: 70px 1.1fr 1.6fr 1fr 40px; gap: 24px; align-items: center;
+    padding: 26px 10px; border-bottom: 1px solid var(--line); text-decoration: none; position: relative; overflow: hidden;
+    transition: color .3s, padding .3s;
+  }
+  .row::before { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform .35s cubic-bezier(.2,.8,.2,1); z-index: -1; }
+  .row:hover { color: #000; padding-left: 22px; }
+  .row:hover::before { transform: scaleY(1); }
+  .row:hover .muted, .row:hover .chips span { color: #000; border-color: rgba(0,0,0,.35); }
+  .row .n { font-family: "JetBrains Mono", monospace; color: var(--muted); }
+  .row h4 { font-size: 1.35rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.15; }
+  .row .muted { color: var(--muted); font-size: .95rem; transition: color .3s; }
+  .row .chips { margin: 0; }
+  .row .go { font-size: 1.4rem; transition: transform .3s; }
+  .row:hover .go { transform: rotate(-45deg); }
+  .row.hidden { display: none; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .skill { padding: 34px 28px 40px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .3s; }
+  .skill:hover { background: var(--bg-2); }
+  .skill .mono { color: var(--accent); }
+  .skill h4 { font-size: 1.4rem; font-weight: 900; margin: 10px 0 20px; letter-spacing: -.02em; }
+  .skill li { list-style: none; padding: 7px 0; border-top: 1px solid var(--line); color: #cfccc4; font-size: .95rem; }
+
+  /* contact */
+  .contact { text-align: left; }
+  .contact a.huge { display: block; font-family: "Anton", sans-serif; text-transform: uppercase; text-decoration: none; font-size: clamp(4rem, 14vw, 13rem); line-height: .9; transition: color .3s; }
+  .contact a.huge:hover { color: var(--accent); }
+  .contact a.huge .arr { display: inline-block; transition: transform .3s; }
+  .contact a.huge:hover .arr { transform: translateX(20px); }
+  .contact p { color: var(--muted); max-width: 560px; margin-bottom: 28px; font-size: 1.1rem; }
+  .contact p.email { color: var(--text); font-family: "JetBrains Mono", monospace; font-size: clamp(1rem, 2.4vw, 1.5rem); margin: 36px 0 0; user-select: all; }
+  .socials { display: flex; gap: 12px; margin-top: 44px; flex-wrap: wrap; }
+
+  footer .wrap { display: flex; justify-content: space-between; padding-top: 30px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--muted); flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .hero-foot, .about, .feature .cols { grid-template-columns: 1fr; }
+    .btns { justify-content: flex-start; }
+    .feature { grid-template-columns: 1fr; gap: 10px; }
+    .row { grid-template-columns: 40px 1fr 30px; }
+    .row .muted, .row .chips { display: none; }
+    .skills { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) { .skills { grid-template-columns: 1fr; } .navlinks { gap: 6px; } .navlinks a { padding: 6px 9px; font-size: .66rem; letter-spacing: .03em; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .hero h1 .line span { opacity: 1; transform: none; }
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <div class="pinkbox">
-        </div>
-        <div class="whitebox">
-            <nav class="white">
-                <h1 class="drname">Jaspinder Singh</h1>
-                <ul>
-                    <li><a href="https://www.linkedin.com/in/jaspinder-singh-53z187/" target="_blank">Linkedin</a></li>
-                    <li><a href="https://github.com/jaspindersingh919" target="_blank">Github</a></li>
-                    <li><a href="#">Projects</a></li>
-                    <li><a href="#">Resume</a></li>
-                </ul>
-            </nav>
-        </div>
+<div id="spot"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">JS.</a>
+    <ul class="mono">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="navlinks mono">
+      <a href="https://www.linkedin.com/in/jaspinder-singh-53z187/" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn ↗</a>
+      <a href="https://github.com/jaspindersingh919" target="_blank" rel="noopener" aria-label="GitHub">GitHub ↗</a>
     </div>
-    <section class="home">
-        <div class="home-content">
-            <h3>Hi</h3>
+  </div>
+</nav>
 
-            <h1>I'm <span>Jaspinder<br></span>a Developer</h1>
+<main>
+  <header class="hero wrap" id="top">
+    <div class="status mono"><i></i> Open to work · Saint John, NB</div>
+    <h1>
+      <span class="line"><span>Jaspinder</span></span>
+      <span class="line"><span class="outline">Singh</span></span>
+    </h1>
+    <div class="hero-foot">
+      <div>
+        <p>I build <b>full-stack apps</b>, <b>data pipelines</b> and <b>ML systems</b>, and I ship them to production instead of leaving them in a notebook.</p>
+        <p class="role mono" style="margin-top:16px;font-size:.85rem">&gt; <span id="typed"></span><span class="caret"></span></p>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="#work">See my work <span class="arr">↗</span></a>
+        <a class="btn" href="https://github.com/jaspindersingh919" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/jaspinder-singh-53z187/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </header>
 
-            <p>Experience in programming languages like java, python and web development tools.</p>
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="head reveal"><h2>About<em>.</em></h2><span class="mono">01 / Who I am</span></div>
+      <div class="about">
+        <div class="big reveal">Computer Science graduate who builds <span>full-stack apps and data tools, and ships them to production.</span></div>
+        <div class="body reveal">
+          <p>I'm finishing my Computer Science degree at the University of New Brunswick in Saint John this December. I've taken projects from idea to deployment, including a weather-alert service with a per-user machine-learning model and a crime-data platform that serves more than a million records.</p>
+          <p>I work mostly in TypeScript, Python and Java, and I'm strongest where software meets data: pipelines, dashboards and models people can actually use. I'm also interested in power systems and cybersecurity.</p>
+          <dl class="facts">
+            <div><dt>Education</dt><dd>B.Sc. Computer Science, UNB Saint John<br><span>Class of 2026</span></dd></div>
+            <div><dt>Focus</dt><dd>Full-stack development · Data engineering · Analytics</dd></div>
+            <div><dt>Looking for</dt><dd>New-grad software developer and data roles</dd></div>
+            <div><dt>Based in</dt><dd>Saint John, NB · Open to relocation &amp; remote</dd></div>
+          </dl>
         </div>
-        <div class="imgbox">
-            <img src="mypic.png" alt="" class="myimg">
-        </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section class="projects">
-        <div class="projects-content">
-            <h4>Portfolio</h4>
+  <section id="work">
+    <div class="wrap">
+      <div class="head reveal"><h2>Selected<br><em>Work</em></h2><span class="mono">02 / Deployed &amp; live</span></div>
 
-            <h1>Personal Projects</h1>
-        </div>
-        <div class="row1">
-            <div class="column1">
-                <img src="game-img.png" style="width: 100%;height: 400px;"> 
-                <a href="#">Mavity Tree - Java game</a>
-                <p style="padding-left: 20px;padding-right: 20px;font-size: 16px;">A point based game developed as a group project during first year of the university. It is based on a TV show by Dr. Who. The game is built on Java and uses the conecpt of GUI.</p>
+      <article class="feature reveal">
+        <div class="idx">01</div>
+        <div>
+          <div class="top">
+            <div>
+              <h3>Fairweather</h3>
+              <div class="tag mono">Full-stack · Machine learning · LLM</div>
             </div>
-
-            <div class="column2">
-                <img src="aeroplane.png" style="width: 100%;height: 400px;"> 
-                <a href="#">Airline Management System - <br>Python</a>
-                <p style="padding-left: 20px;padding-right: 20px;font-size: 16px;">Application based airline ticket booking system built on Python GUI.</p>
+            <div class="btns">
+              <a class="btn primary" href="https://fairweather-ten.vercel.app" target="_blank" rel="noopener">Live app <span class="arr">↗</span></a>
+              <a class="btn" href="https://github.com/jaspindersingh919/fairweather" target="_blank" rel="noopener">Code <span class="arr">↗</span></a>
             </div>
-
-            <div class="column3">
-                <img src="mainphotu.png" style="width: 100%;height: 400px;"> 
-                <a href="#">Clone School Website</a>
-                <p style="padding-left: 20px;padding-right: 20px;font-size: 16px;">Made a clone website of a school in New Delhi, India using HTML and CSS.</p>
+          </div>
+          <div class="cols">
+            <div class="shot"><img src="https://raw.githubusercontent.com/jaspindersingh919/fairweather/main/docs/screenshot-dashboard.jpg" alt="Fairweather dashboard" loading="lazy" /></div>
+            <div>
+              <p>Personal weather alerts that learn what you like. Describe your ideal weather in plain English, and Fairweather messages you on Telegram or email when a good stretch is coming.</p>
+              <ul>
+                <li>Claude turns free text into validated, schema-constrained rules, with a keyword-parser fallback</li>
+                <li>A scheduled Python worker matches hourly Open-Meteo forecasts for every user</li>
+                <li>👍/👎 ratings train a per-user scikit-learn model that filters future alerts</li>
+              </ul>
+              <div class="chips"><span>Next.js 16</span><span>TypeScript</span><span>PostgreSQL</span><span>Drizzle</span><span>Python</span><span>scikit-learn</span><span>Claude API</span><span>GitHub Actions</span></div>
             </div>
-
+          </div>
         </div>
-        <div class="more-projects-content">
-            <h2>For more projects</h2>
-            <a href="https://github.com/jaspindersingh919" target="_blank" class = "gitbtn">My Github</a>
+      </article>
+
+      <article class="feature reveal">
+        <div class="idx">02</div>
+        <div>
+          <div class="top">
+            <div>
+              <h3>Chicago Crime<br>Explorer</h3>
+              <div class="tag mono">Data engineering · GIS · Full-stack</div>
+            </div>
+            <div class="btns">
+              <a class="btn primary" href="https://crime-explorer.onrender.com" target="_blank" rel="noopener">Live demo <span class="arr">↗</span></a>
+              <a class="btn" href="https://github.com/jaspindersingh919/chicago-crime-explorer" target="_blank" rel="noopener">Code <span class="arr">↗</span></a>
+            </div>
+          </div>
+          <div class="cols">
+            <div class="shot"><img src="https://raw.githubusercontent.com/jaspindersingh919/chicago-crime-explorer/main/docs/screenshot.jpg" alt="Chicago Crime Explorer map" loading="lazy" /></div>
+            <div>
+              <p>An interactive map and dashboard for 1.2+ million Chicago police incident reports, refreshed nightly, with population-normalised rates and an honest account of the data's limits.</p>
+              <ul>
+                <li>Python ETL with nightly incremental upserts into PostgreSQL 16 + PostGIS</li>
+                <li>Choropleth of 77 community areas, plus street-level incidents via bounding-box queries</li>
+                <li>Neighbourhood comparison, a day × hour heatmap, and shareable URL state</li>
+              </ul>
+              <div class="chips"><span>TypeScript</span><span>React</span><span>Leaflet</span><span>FastAPI</span><span>PostGIS</span><span>Python ETL</span><span>Docker</span></div>
+            </div>
+          </div>
         </div>
-        <div class="contact-content">
-            <h1>Contact Me</h1>
+      </article>
+    </div>
+  </section>
 
-            <h1>Email: <a href="mailto:jaspindersingh919@gmail.com">jaspindersingh919@gmail.com</a> | <a href="mailto:jaspinder.singh919@unb.ca">jaspinder.singh919@unb.ca</a></h1>
+  <section id="projects">
+    <div class="wrap">
+      <div class="head reveal">
+        <h2>More<br><em>Projects</em></h2>
+        <span class="mono">03 / Also built</span>
+      </div>
+      <div class="rows reveal" id="rows"></div>
+    </div>
+  </section>
 
-            <h1>Phone: <span style="color: #efb11d; text-decoration: underline;" class="phnno">506-721-2969</span></h1>
-        </div>
-    </section>
+  <section id="skills">
+    <div class="wrap">
+      <div class="head reveal"><h2>Skills<em>.</em></h2><span class="mono">04 / Toolbox</span></div>
+      <div class="skills reveal">
+        <div class="skill"><span class="mono">A</span><h4>Languages</h4><ul><li>TypeScript / JavaScript</li><li>Python</li><li>Java</li><li>C</li><li>SQL</li><li>HTML &amp; CSS</li></ul></div>
+        <div class="skill"><span class="mono">B</span><h4>Web &amp; Backend</h4><ul><li>Next.js · React</li><li>FastAPI</li><li>Node.js</li><li>REST APIs</li><li>Drizzle ORM</li></ul></div>
+        <div class="skill"><span class="mono">C</span><h4>Data &amp; ML</h4><ul><li>Power BI</li><li>Pandas</li><li>scikit-learn</li><li>Time-series analysis</li><li>PostGIS / GIS</li><li>ETL pipelines</li><li>LLM APIs</li></ul></div>
+        <div class="skill"><span class="mono">D</span><h4>Tools &amp; DevOps</h4><ul><li>Git · GitHub Actions</li><li>Docker</li><li>PostgreSQL</li><li>Vercel · Render</li><li>Playwright</li></ul></div>
+      </div>
+    </div>
+  </section>
 
-    
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="head reveal"><span class="mono">05 / Contact</span></div>
+      <p class="reveal">I'm looking for software development, data and co-op roles. Have an opportunity or a project in mind? Let's talk.</p>
+      <a class="huge reveal" href="https://www.linkedin.com/in/jaspinder-singh-53z187/" target="_blank" rel="noopener">Let's<br>talk <span class="arr">→</span></a>
+      <p class="email reveal">jaspindersingh919@gmail.com</p>
+      <div class="socials reveal">
+        <a class="btn" href="https://www.linkedin.com/in/jaspinder-singh-53z187/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+        <a class="btn" href="https://github.com/jaspindersingh919" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap mono"><span>© <span id="year"></span> Jaspinder Singh</span><span><a href="https://www.linkedin.com/in/jaspinder-singh-53z187/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/jaspindersingh919" target="_blank" rel="noopener">GitHub</a> · jaspindersingh919@gmail.com · <a href="#top" style="text-decoration:none">Back to top ↑</a></span></div>
+</footer>
+
+<script>
+const projects = [
+  { cat: "data", name: "NB Demand Forecasting", repo: "NB-demand-forecasting", desc: "Forecasts provincial electricity demand with engineered time-series features.", stack: ["Python", "scikit-learn"] },
+  { cat: "data", name: "Energy Usage Analyzer", repo: "energy-usage-analyzer", desc: "NB Power grid analysis: peak load and import/export flows with 5 neighbouring grids.", stack: ["Python", "Pandas"] },
+  { cat: "auto", name: "Wordle Playwright Bot", repo: "wordle-playwright-bot", desc: "Plays the real NYT Wordle in Chrome, reading feedback through Shadow DOM.", stack: ["Python", "Playwright"] },
+];
+document.getElementById("rows").innerHTML = projects.map((p, i) => `
+  <a class="row" data-cat="${p.cat}" href="https://github.com/jaspindersingh919/${p.repo}" target="_blank" rel="noopener">
+    <span class="n">${String(i + 3).padStart(2, "0")}</span>
+    <h4>${p.name}</h4>
+    <span class="muted">${p.desc}</span>
+    <span class="chips">${p.stack.map(s => `<span>${s}</span>`).join("")}</span>
+    <span class="go">→</span>
+  </a>`).join("");
+
+
+const words = ["TypeScript", "Python", "Next.js", "React", "PostgreSQL", "PostGIS", "Power BI", "FastAPI", "scikit-learn", "Java", "Docker", "Machine Learning", "Data Engineering"];
+const t = words.map(w => `<span>${w}</span>`).join("");
+document.getElementById("track").innerHTML = t + t;
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("shown"); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+const roles = ["full-stack developer", "data engineer", "ML builder", "automation enthusiast"];
+const typed = document.getElementById("typed");
+let ri = 0, ci = 0, del = false;
+(function type() {
+  const w = roles[ri];
+  typed.textContent = w.slice(0, ci);
+  if (!del && ci === w.length) { del = true; return setTimeout(type, 1600); }
+  if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; }
+  ci += del ? -1 : 1;
+  setTimeout(type, del ? 35 : 80);
+})();
+
+const spot = document.getElementById("spot");
+addEventListener("mousemove", e => { spot.style.setProperty("--x", e.clientX + "px"); spot.style.setProperty("--y", e.clientY + "px"); });
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
