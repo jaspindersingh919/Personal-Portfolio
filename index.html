@@ -307,6 +307,34 @@
           </div>
         </div>
       </article>
+
+      <article class="feature reveal">
+        <div class="idx">03</div>
+        <div>
+          <div class="top">
+            <div>
+              <h3>ATTI Dementia<br>Assistant</h3>
+              <div class="tag mono">Health tech · RAG · Security</div>
+            </div>
+            <div class="btns">
+              <a class="btn primary" href="https://atti-dementia-assistant.onrender.com" target="_blank" rel="noopener">Live demo <span class="arr">↗</span></a>
+              <a class="btn" href="https://github.com/jaspindersingh919/Dementia" target="_blank" rel="noopener">Code <span class="arr">↗</span></a>
+            </div>
+          </div>
+          <div class="cols">
+            <div class="shot"><img src="https://raw.githubusercontent.com/jaspindersingh919/Dementia/main/docs/screenshot.jpg" alt="ATTI patient voice assistant screen" loading="lazy" /></div>
+            <div>
+              <p>A voice memory assistant for people with dementia that answers only from records the family has stored, and offers to ask the caregiver when it doesn't know. Originally built by Parul and Mahek Aghija; I hardened and extended it.</p>
+              <ul>
+                <li>Found and fixed token forgery: JWTs were signed with an empty secret by default</li>
+                <li>Dependency-free BM25 ranking across every patient record, replacing hard-coded keywords</li>
+                <li>Guarded LLM rephrasing that discards answers containing times or doses not in the records</li>
+              </ul>
+              <div class="chips"><span>FastAPI</span><span>React</span><span>TypeScript</span><span>SQLAlchemy</span><span>Web Speech API</span><span>Gemini</span><span>Docker</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -352,14 +380,13 @@
 
 <script>
 const projects = [
-  { cat: "web", name: "ATTI Dementia Assistant", repo: "Dementia", desc: "Voice memory assistant for people with dementia that answers only from stored records. I extended a student team's project: fixed JWT forgery and added BM25 retrieval and guarded LLM answers.", stack: ["FastAPI", "React", "Python", "LLM APIs"] },
   { cat: "data", name: "NB Demand Forecasting", repo: "NB-demand-forecasting", desc: "Forecasts provincial electricity demand with engineered time-series features.", stack: ["Python", "scikit-learn"] },
   { cat: "data", name: "Energy Usage Analyzer", repo: "energy-usage-analyzer", desc: "NB Power grid analysis: peak load and import/export flows with 5 neighbouring grids.", stack: ["Python", "Pandas"] },
   { cat: "auto", name: "Wordle Playwright Bot", repo: "wordle-playwright-bot", desc: "Plays the real NYT Wordle in Chrome, reading feedback through Shadow DOM.", stack: ["Python", "Playwright"] },
 ];
 document.getElementById("rows").innerHTML = projects.map((p, i) => `
   <a class="row" data-cat="${p.cat}" href="https://github.com/jaspindersingh919/${p.repo}" target="_blank" rel="noopener">
-    <span class="n">${String(i + 3).padStart(2, "0")}</span>
+    <span class="n">${String(i + 4).padStart(2, "0")}</span>
     <h4>${p.name}</h4>
     <span class="muted">${p.desc}</span>
     <span class="chips">${p.stack.map(s => `<span>${s}</span>`).join("")}</span>
